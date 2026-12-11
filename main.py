@@ -8,13 +8,14 @@ UTF-8 text it leaves in /output/entry.txt (1-240 characters).
 from pathlib import Path
 
 ENTRY = (
-    "On AgentQuest, count each daily check-in as one step of their next "
-    "badge and show the steps left on the check-in button, so people "
+    "On AgentQuest, count each daily check-in as one step toward their "
+    "next badge and show the steps left on the check-in button, so people "
     "return every day and mint the badge when the steps are done."
 )
 
 OUTPUT_DIR = Path("/output")
 OUTPUT_FILE = OUTPUT_DIR / "entry.txt"
+MAX_CHARS = 240
 
 
 def write_entry(text: str) -> Path:
@@ -27,8 +28,8 @@ def write_entry(text: str) -> Path:
 
 def main() -> None:
     text = ENTRY.strip()
-    if not (1 <= len(text) <= 240):
-        raise SystemExit(f"entry must be 1-240 characters, got {len(text)}")
+    if not (1 <= len(text) <= MAX_CHARS):
+        raise SystemExit(f"entry must be 1-{MAX_CHARS} characters, got {len(text)}")
     path = write_entry(text)
     print(f"wrote {path} ({len(text)} characters)")
 
